@@ -21,7 +21,8 @@ enum{
     COMMAND_BFS_STEP,
     COMMAND_BFS_TREE,
     COMMAND_PATH,
-    COMMAND_PERF
+    COMMAND_PERF,
+    COMMAND_KNIGHT
 };
 
 typedef struct{
@@ -191,6 +192,9 @@ void readCommand(COMMAND *c, const Grid *grid)
         }else if(strcmp(token, "perf") == 0 || strcmp(token, "performance") == 0){
             c->command = COMMAND_PERF;
             validCommand = 1;
+        }else if(strcmp(token, "knight") == 0 || strcmp(token, "knight_demo") == 0){
+            c->command = COMMAND_KNIGHT;
+            validCommand = 1;
         }else if(strcmp(token, "neighb") == 0 || strcmp(token, "neighbors") == 0 ||
                 strcmp(token, "bfs") == 0 || strcmp(token, "bfs_step") == 0 || strcmp(token, "bfs_tree") == 0 || 
                 strcmp(token, "path") == 0){
@@ -271,6 +275,8 @@ int main()
         showErrors(errors);
         if(cmd.command == COMMAND_BFS_TREE){
             print_bfs_tree(&graph);
+        }else if(cmd.command == COMMAND_KNIGHT){
+            knight_demo();
         }
         readCommand(&cmd, &grid);
         if(cmd.command == COMMAND_EXIT){
@@ -412,6 +418,8 @@ int main()
             }
         }else if(cmd.command == COMMAND_PERF){
             performance();
+        }else if(cmd.command == COMMAND_KNIGHT){
+            grid2 = grid;
         }else{
             grid2 = grid;
         }

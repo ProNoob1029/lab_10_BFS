@@ -44,6 +44,7 @@ void free_graph(Graph *graph);
 void bfs(Graph *graph, Node *s, Operation *op=NULL);
 void print_bfs_tree(Graph *graph);
 int shortest_path(Graph *graph, Node *start, Node *end, Node *path[]);
+void knight_demo();
 void performance();
 
 #endif
